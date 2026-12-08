@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Central de Conversores{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="lombada" aria-hidden="true">
+    <span class="lombada__topo">moedas, temperatura, comprimento, área e mais</span>
+    <span class="lombada__titulo">O álbum completo de conversões</span>
+    <span class="lombada__selo">⇄</span>
+  </aside>
+
+  <div class="cortina cortina--esq" aria-hidden="true"></div>
+  <div class="cortina cortina--dir" aria-hidden="true"></div>
+
+  <main class="palco">
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  <footer class="chao">
+    <p>Made by Ana Cláudia, independent portfolio concept, Not affiliated with or endorsed by JYP Entertainment or TWICE. All music, images and trademarks belong to their respective owners.</p>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
