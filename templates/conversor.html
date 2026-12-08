@@ -3,7 +3,7 @@
 {% block titulo %}{{ cat.nome }} | Central de Conversores{% endblock %}
 
 {% block conteudo %}
-<a class="voltar" href="../templates/index.html">Voltar para a Central</a>
+<a class="voltar" href="{{ url_for('index') }}">Voltar para a Central</a>
 
 <header class="capa capa--interna">
   <h1 class="titulo">{{ cat.nome }}</h1>
