@@ -1,67 +1,57 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+{% extends "base.html" %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Conversor de Moedas</title>
+{% block titulo %}{{ cat.nome }} | Central de Conversores{% endblock %}
 
-    <link rel="stylesheet" href="../static/style.css">
-</head>
+{% block conteudo %}
+<a class="voltar" href="{{ url_for('index') }}">Voltar para a Central</a>
 
-<body>
+<header class="capa capa--interna">
+  <h1 class="titulo">{{ cat.nome }}</h1>
+  <p class="subtitulo">{{ cat.desc }}</p>
+</header>
 
-    <div class="container">
+<section class="painel" id="conversor" data-slug="{{ slug }}" data-moeda="{{ 'sim' if slug == 'moedas' else 'nao' }}">
+  <form id="formulario" novalidate>
+    <div class="selecao">
+      <div class="campo">
+        <label for="de">De</label>
+        <select id="de" disabled><option>Carregando...</option></select>
+      </div>
 
-        <h1>💰 Conversor de Moedas</h1>
+      <button type="button" class="troca" id="trocar" aria-label="Inverter origem e destino">⇄</button>
 
-        <form method="POST">
-
-            <label for="valor">Valor:</label>
-
-            <input
-                type="number"
-                id="valor"
-                name="valor"
-                step="0.01"
-                placeholder="Digite um valor"
-                required
-            >
-
-            <label for="conversao">Conversão:</label>
-
-            <select id="conversao" name="conversao">
-
-                <option value="real_dolar">
-                    Real → Dólar
-                </option>
-
-                <option value="dolar_real">
-                    Dólar → Real
-                </option>
-
-            </select>
-
-            <button type="submit" class="botao">
-                Converter
-            </button>
-
-        </form>
-
-        {% if resultado is not none %}
-
-            <div class="resultado">
-                Resultado: {{ "%.2f"|format(resultado) }}
-            </div>
-
-        {% endif %}
-
-        <a href="/" class="voltar">
-            ← Voltar
-        </a>
-
+      <div class="campo">
+        <label for="para">Para</label>
+        <select id="para" disabled><option>Carregando...</option></select>
+      </div>
     </div>
 
-</body>
+    <div class="campo campo--valor">
+      <label for="valor">Valor</label>
+      <input id="valor" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 1500,50">
+    </div>
 
-</html>
+    <button type="submit" class="botao" id="converter" disabled>Converter</button>
+  </form>
+
+  <p class="aviso" id="aviso" role="alert" hidden></p>
+
+  <div class="saida" id="saida" aria-live="polite" hidden>
+    <p class="saida__de" id="saida-de"></p>
+    <p class="saida__valor" id="saida-valor"></p>
+    <p class="saida__taxa" id="saida-taxa"></p>
+  </div>
+
+  <p class="info" id="info"></p>
+</section>
+
+<nav class="outras" aria-label="Outros conversores">
+  {% for outro, c in categorias.items() if outro != slug %}
+  <a href="{{ url_for('pagina_conversor', slug=outro) }}">{{ c.nome }}</a>
+  {% endfor %}
+</nav>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/conversor.js') }}"></script>
+{% endblock %}
