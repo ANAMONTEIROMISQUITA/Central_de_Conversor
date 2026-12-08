@@ -1,34 +1,19 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+{% extends "base.html" %}
 
-<head>
-    <meta charset="UTF-8">
-    <title>Conversor</title>
-    <link rel="stylesheet" href="../static/style.css">
-</head>
+{% block conteudo %}
+<header class="capa">
+  <h1 class="titulo">Central de Conversores</h1>
+  <p class="subtitulo">Escolha o que você quer converter.</p>
+</header>
 
-<body>
-
-    <div class="container">
-
-        <h1>Conversor</h1>
-
-        <p>Escolha o que você deseja converter:</p>
-
-        <a href="./moedas.html" class="botao">
-            💰 Moedas
-        </a>
-
-        <button class="botao desativado">
-            🌡️ Temperatura
-        </button>
-
-        <button class="botao desativado">
-            📏 Comprimento
-        </button>
-
-    </div>
-
-</body>
-
-</html>
+<nav class="grade" aria-label="Conversores">
+  {% for slug, cat in categorias.items() %}
+  <a class="cartao cartao--{{ cat.cor }}" href="{{ url_for('pagina_conversor', slug=slug) }}">
+    <span class="cartao__icone" aria-hidden="true">{{ cat.icone }}</span>
+    <h2 class="cartao__nome">{{ cat.nome }}</h2>
+    <p class="cartao__desc">{{ cat.desc }}</p>
+    <span class="cartao__acao">Abrir conversor</span>
+  </a>
+  {% endfor %}
+</nav>
+{% endblock %}
